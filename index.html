@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo Living Australia — Monthly Team Conference | March 2026</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0d1b2a;
+      --navy-mid:   #112240;
+      --navy-light: #1a3258;
+      --accent:     #2dd4bf;       /* teal */
+      --accent2:    #38bdf8;       /* sky */
+      --text:       #e2e8f0;
+      --text-muted: #94a3b8;
+      --high:       #ef4444;
+      --high-bg:    rgba(239,68,68,.12);
+      --med:        #f97316;
+      --med-bg:     rgba(249,115,22,.12);
+      --border:     rgba(255,255,255,.08);
+      --card:       rgba(255,255,255,.03);
+    }
+
+    html { font-size: 15px; }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .page-wrap { max-width: 100%; padding: 0; }
+      header { background: #0d1b2a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .section { border: 1px solid #ddd; background: #fff; page-break-inside: avoid; }
+      .priority-high  { background: #fee2e2 !important; color: #991b1b !important; }
+      .priority-med   { background: #ffedd5 !important; color: #9a3412 !important; }
+      .status-open    { background: #dbeafe !important; color: #1e40af !important; }
+      table { font-size: 9pt; }
+      .pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a3258 100%);
+      border-bottom: 3px solid var(--accent);
+      padding: 2.8rem 1.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(45,212,191,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .logo-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .logo-mark {
+      width: 44px; height: 44px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.15rem; color: var(--navy);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+      color: var(--text);
+    }
+    .brand-name span { color: var(--accent); }
+
+    header h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .4rem;
+    }
+    .header-sub {
+      color: var(--text-muted);
+      font-size: .95rem;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .6rem 1.5rem;
+      margin-top: 1.4rem;
+    }
+    .meta-chip {
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: .3rem .9rem;
+      font-size: .8rem;
+      color: var(--text-muted);
+      display: flex; align-items: center; gap: .45rem;
+    }
+    .meta-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    /* ── Sections ── */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem 2rem;
+      margin-top: 1.8rem;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-num {
+      width: 32px; height: 32px;
+      background: var(--navy-light);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .section h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ── Executive Summary ── */
+    .summary-box {
+      background: var(--navy-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.3rem;
+      color: var(--text);
+      font-size: .95rem;
+      line-height: 1.7;
+    }
+
+    .themes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 1rem;
+    }
+    .theme-tag {
+      background: rgba(45,212,191,.1);
+      border: 1px solid rgba(45,212,191,.3);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: .25rem .8rem;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    /* ── Working Well ── */
+    .wins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: .8rem;
+    }
+    .win-card {
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .85rem 1rem;
+      display: flex; align-items: flex-start; gap: .65rem;
+    }
+    .win-icon {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+    .win-text {
+      font-size: .88rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* ── Pillars ── */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .pillar {
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--border);
+    }
+    .pillar.ok    { background: rgba(45,212,191,.07); border-color: rgba(45,212,191,.25); }
+    .pillar.gap   { background: rgba(239,68,68,.07);  border-color: rgba(239,68,68,.3); }
+    .pillar-label {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: .35rem;
+    }
+    .pillar.ok   .pillar-label { color: var(--accent); }
+    .pillar.gap  .pillar-label { color: var(--high); }
+    .pillar-name  { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: .3rem; }
+    .pillar-owner { font-size: .82rem; color: var(--text-muted); }
+    .pillar-badge {
+      display: inline-block;
+      font-size: .7rem; font-weight: 700;
+      border-radius: 5px;
+      padding: .15rem .5rem;
+      margin-top: .4rem;
+    }
+    .pillar.ok  .pillar-badge { background: rgba(45,212,191,.18); color: var(--accent); }
+    .pillar.gap .pillar-badge { background: rgba(239,68,68,.18);  color: var(--high);   }
+
+    /* ── Action Items Table ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .85rem;
+    }
+    thead { background: var(--navy-light); }
+    thead th {
+      padding: .75rem 1rem;
+      text-align: left;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-top: 1px solid var(--border);
+      transition: background .15s;
+    }
+    tbody tr:hover { background: rgba(255,255,255,.03); }
+    td {
+      padding: .75rem 1rem;
+      vertical-align: middle;
+      color: var(--text);
+    }
+    td:first-child {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: .8rem;
+      width: 36px;
+      text-align: center;
+    }
+    td:nth-child(2) { min-width: 340px; line-height: 1.55; }
+    td:nth-child(3) { white-space: nowrap; color: var(--text-muted); font-size: .82rem; }
+
+    /* Priority pills */
+    .pill {
+      display: inline-flex; align-items: center; gap: .3rem;
+      border-radius: 20px;
+      padding: .25rem .7rem;
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      white-space: nowrap;
+    }
+    .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+    .priority-high { background: var(--high-bg); color: var(--high); border: 1px solid rgba(239,68,68,.3); }
+    .priority-high::before { background: var(--high); }
+    .priority-med  { background: var(--med-bg);  color: var(--med);  border: 1px solid rgba(249,115,22,.3); }
+    .priority-med::before  { background: var(--med); }
+    .status-open {
+      display: inline-block;
+      background: rgba(56,189,248,.1);
+      border: 1px solid rgba(56,189,248,.25);
+      color: var(--accent2);
+      border-radius: 20px;
+      padding: .2rem .65rem;
+      font-size: .72rem;
+      font-weight: 600;
+    }
+
+    /* ── Decisions ── */
+    .decisions-list { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+    .decisions-list li {
+      display: flex; align-items: flex-start; gap: .75rem;
+      background: var(--navy-light);
+      border-radius: 8px;
+      padding: .75rem 1rem;
+      font-size: .9rem;
+    }
+    .dec-icon { font-size: 1rem; flex-shrink: 0; margin-top: .05rem; }
+
+    /* ── Next Steps ── */
+    .next-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: .9rem;
+    }
+    .next-card {
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      font-size: .88rem;
+      line-height: 1.55;
+    }
+    .next-card strong {
+      display: block;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin-bottom: .3rem;
+    }
+
+    /* ── Focus chips ── */
+    .focus-items {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: .8rem;
+    }
+    .focus-chip {
+      background: rgba(45,212,191,.1);
+      border: 1px solid rgba(45,212,191,.3);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: .3rem .75rem;
+      font-size: .8rem; font-weight: 600;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: .78rem;
+      padding-bottom: 2rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+
+    /* ── Attendee Badges ── */
+    .attendees {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: .5rem;
+    }
+    .att {
+      background: var(--navy-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .25rem .75rem;
+      font-size: .8rem;
+      color: var(--text-muted);
+    }
+    .att span { color: var(--text); font-weight: 600; }
+
+    /* highlight row for critical pre-china items */
+    tr.focus-row { background: rgba(45,212,191,.04); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-line">
+    <div class="logo-mark">NL</div>
+    <div class="brand-name">Neo <span>Living</span> Australia</div>
+  </div>
+  <h1>Monthly Team Conference</h1>
+  <p class="header-sub">Meeting Summary &amp; Action Register</p>
+  <div class="header-meta">
+    <div class="meta-chip"><span class="dot"></span>Wednesday 18 March 2026</div>
+    <div class="meta-chip"><span class="dot"></span>5 Attendees</div>
+    <div class="meta-chip"><span class="dot"></span>17 Action Items</div>
+    <div class="meta-chip"><span class="dot"></span>Confidential — Internal Use Only</div>
+  </div>
+  <div class="attendees" style="justify-content:center; margin-top:1.2rem;">
+    <div class="att"><span>Leo Xin</span> · CEO</div>
+    <div class="att"><span>Marcus</span> · CEO</div>
+    <div class="att"><span>Jackson</span> · Sales</div>
+    <div class="att"><span>Ethan</span> · Operations</div>
+    <div class="att"><span>Dunn</span> · Engineering</div>
+  </div>
+</header>
+
+<div class="page-wrap">
+
+  <!-- Section 1: Executive Summary -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <h2>Executive Summary</h2>
+    </div>
+    <div class="summary-box">
+      A productive monthly conference reviewing Neo Living Australia's progress, identifying operational gaps, and assigning clear ownership across all departments. The team covered outstanding compliance milestones, client experience improvements, and cross-functional handover clarity. Four key themes dominated the discussion, each with concrete follow-through assigned.
+    </div>
+    <div class="themes">
+      <div class="theme-tag">📋 Process Documentation</div>
+      <div class="theme-tag">📬 Client Communication</div>
+      <div class="theme-tag">📣 Marketing Ownership</div>
+      <div class="theme-tag">🇨🇳 China Integration</div>
+    </div>
+  </div>
+
+  <!-- Section 2: What's Working Well -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <h2>What's Working Well</h2>
+    </div>
+    <div class="wins-grid">
+      <div class="win-card">
+        <div class="win-icon">✅</div>
+        <div class="win-text"><strong>Client comms now owned by Operations</strong> — Ethan has taken formal ownership of client communication flows.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-icon">✅</div>
+        <div class="win-text"><strong>Class 1A certification path clearer</strong> — Compliance milestones and next steps are better defined.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-icon">✅</div>
+        <div class="win-text"><strong>David checking engineering drawings</strong> — China-side engineering review is now active and functional.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-icon">✅</div>
+        <div class="win-text"><strong>Installer network growing</strong> — Dylan and Aaron onboarded, expanding installation capacity across SEQ.</div>
+      </div>
+      <div class="win-card">
+        <div class="win-icon">✅</div>
+        <div class="win-text"><strong>Wingspace Melbourne launched</strong> — New market entry underway with Kane on performance trial for marketing.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: The 4 Pillars -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <h2>The 4 Pillars — Current State</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar gap">
+        <div class="pillar-label">⚠ Gap Identified</div>
+        <div class="pillar-name">Marketing</div>
+        <div class="pillar-owner">No current owner</div>
+        <div class="pillar-badge">Needs Owner</div>
+      </div>
+      <div class="pillar ok">
+        <div class="pillar-label">✔ Active</div>
+        <div class="pillar-name">Sales</div>
+        <div class="pillar-owner">Jackson</div>
+        <div class="pillar-badge">Operational</div>
+      </div>
+      <div class="pillar ok">
+        <div class="pillar-label">✔ Active</div>
+        <div class="pillar-name">Operations</div>
+        <div class="pillar-owner">Ethan</div>
+        <div class="pillar-badge">Operational</div>
+      </div>
+      <div class="pillar ok">
+        <div class="pillar-label">✔ Active</div>
+        <div class="pillar-name">Admin</div>
+        <div class="pillar-owner">Leo + Marcus</div>
+        <div class="pillar-badge">Operational</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Action Items -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <h2>Action Items — 17 Assigned</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Action</th>
+            <th>Owner</th>
+            <th>Priority</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Fix CPQ with real product photos. Add disclaimer that photos are indicative. Remove AI-generated imagery.</td>
+            <td>Jackson / Leo</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Pricing update for Jackson to allow more accurate quoting.</td>
+            <td>Marcus / Leo</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Upload clickable links on CPQ showing interior rendering photos for each Design Package.</td>
+            <td>Ethan / David</td>
+            <td><span class="pill priority-med">Medium</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr class="focus-row">
+            <td>4</td>
+            <td>Connect David with Tue — factory photo sharing with approval button feeding into client portal.</td>
+            <td>Leo / David / Tue</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Set up 1300 number and work phone with correct call sequence.</td>
+            <td>Leo / Admin</td>
+            <td><span class="pill priority-med">Medium</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr class="focus-row">
+            <td>6</td>
+            <td>Update disbursement process for Ethan so estimates are accurate and he can spend accordingly.</td>
+            <td>Marcus / Leo</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Update website with more interior photos.</td>
+            <td>Leo / Marketing</td>
+            <td><span class="pill priority-med">Medium</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Set up project budget template for Ethan.</td>
+            <td>Marcus / Ethan</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Break up the "Plan" stage on the customer portal into clearer sub-stages.</td>
+            <td>Ethan / Leo</td>
+            <td><span class="pill priority-med">Medium</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>David to email client updates during manufacturing stage.</td>
+            <td>David / Ethan</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>Dunn to explain to David how to maintain email tracking at build level for each project.</td>
+            <td>Dunn / David</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr class="focus-row">
+            <td>12</td>
+            <td>Manufacturing sheets to be completed at preliminary assessment stage.</td>
+            <td>Dunn / Ethan</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr class="focus-row">
+            <td>13</td>
+            <td>Define and document the Sales handover process — clear steps from sale to ops.</td>
+            <td>Jackson / Ethan / Marcus</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td>Marcus to establish a centralised data capturing system.</td>
+            <td>Marcus</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td>Leo to start leading marketing.</td>
+            <td>Leo</td>
+            <td><span class="pill priority-med">Medium</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>16</td>
+            <td>Add hot water system to standard plan/specs.</td>
+            <td>Dunn</td>
+            <td><span class="pill priority-med">Medium</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td>Dunn to confirm all existing projects will be handed over successfully. Flag any special client requests.</td>
+            <td>Dunn</td>
+            <td><span class="pill priority-high">High</span></td>
+            <td><span class="status-open">Open</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:.75rem; font-size:.78rem; color:var(--text-muted);">
+      🟢 Highlighted rows (4, 6, 12, 13) are priority items to close <strong>before the China trip (Apr 13)</strong>.
+    </p>
+  </div>
+
+  <!-- Section 5: Key Decisions -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <h2>Key Decisions Made</h2>
+    </div>
+    <ul class="decisions-list">
+      <li>
+        <div class="dec-icon">🏢</div>
+        <div><strong>Operations owns client communications</strong> — Ethan is the single point of accountability for all client-facing updates and responses.</div>
+      </li>
+      <li>
+        <div class="dec-icon">📝</div>
+        <div><strong>Sales handover process to be formally documented</strong> — Jackson, Ethan, and Marcus to define and publish clear steps from sale closure to ops intake.</div>
+      </li>
+      <li>
+        <div class="dec-icon">📣</div>
+        <div><strong>Kane (marketer) on trial for Wingspace Melbourne</strong> — Performance-based structure. Results will determine ongoing engagement and scope expansion.</div>
+      </li>
+      <li>
+        <div class="dec-icon">✈️</div>
+        <div><strong>China trip confirmed: April 13–23</strong> — Leo and Marcus will travel to Qingdao for factory visit and supplier coordination with New Top.</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Section 6: Next Steps -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <h2>Next Steps</h2>
+    </div>
+    <div class="next-grid">
+      <div class="next-card">
+        <strong>📊 Mission Control</strong>
+        All 17 action items to be logged and tracked in the Mission Control dashboard. Owners are responsible for updating status.
+      </div>
+      <div class="next-card">
+        <strong>📅 Follow-Up Meeting</strong>
+        Next team conference scheduled in <strong>4 weeks</strong> from today (approx. 15 April 2026) — post China trip debrief included.
+      </div>
+      <div class="next-card">
+        <strong>✈️ Pre-China Priority</strong>
+        Key items to close before April 13 departure:
+        <div class="focus-items">
+          <div class="focus-chip">#4 Factory photos</div>
+          <div class="focus-chip">#6 Disbursement</div>
+          <div class="focus-chip">#12 Mfg sheets</div>
+          <div class="focus-chip">#13 Sales handover</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<footer>
+  <p>Neo Living Australia &mdash; Internal Document &mdash; Generated 18 March 2026</p>
+  <p style="margin-top:.3rem;">Confidential. Not for external distribution.</p>
+</footer>
+
+</body>
+</html>
